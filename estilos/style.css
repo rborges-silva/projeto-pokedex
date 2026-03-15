@@ -1,0 +1,420 @@
+/* =================== VARIÁVEIS GLOBAIS =================== */
+:root {
+    /* Definição das cores principais do site */
+    --cor-primaria: #0d6efd;
+    --cor-clara: #f8f9fa;
+    --cor-escura: #333;
+    --fundo-cinza: #f4f4f4;
+}
+
+/* Config gerais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =================== CONFIGURAÇÕES GERAIS =================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--fundo-cinza);
+    color: var(--cor-escura);
+    padding-top: 60px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* Link herda a cor do texto ao redor */
+}
+
+/* Container padrão para centralizar e limitar a largura do conteúdo */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =================== BOTÕES =================== */
+.btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+/* Botão principal */
+.btn-primario {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+/* Efeito hover para o botão principal */
+.btn-primario:hover {
+    background-color: #0b5ed7;
+}
+
+/* Botão claro */
+.btn-claro { 
+    background-color: var(--cor-clara);
+    color: var(--cor-escura);
+    border: 1px solid #ddd;
+}
+
+/* Botão cinza (secundário) */
+.btn-secundario {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* =================== CAMPOS DE FORMULÁRIO =================== */
+.campo-formulario {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+}
+
+/* =================== CABEÇALHO E MENU =================== */
+#cabecalho-principal {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000; /* Fica por cima do conteúdo */
+}
+
+/* Barra de navegação principal */
+.barra-navegacao {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 10px 0;
+}
+
+/* Container da barra com espaçamento entre logo e menu */
+.barra-navegacao .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo do site */
+.marca-site {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Esconde o menu desktop por padrão  */
+.menu-desktop {
+    display: none;
+}
+
+/* Estilo geral da lista de navegação */
+.lista-navegacao {
+    display: flex;
+    list-style: none;
+}
+
+/* Espaçamento entre os itens do menu */
+.item-navegacao {
+    margin-left: 20px;
+}
+
+/* Link do menu */
+.link-navegacao {
+    padding: 8px 0;
+    transition: opacity 0.3s;
+}
+
+/* Hover ao passar o mouse */
+.link-navegacao:hover {
+    opacity: 0.8;
+}
+
+/* Formulário de busca no header */
+.form-busca {
+    display: flex;
+    gap: 8px;
+}
+
+/* Botão do menu hambúrguer */
+.botao-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1010;
+}
+
+/* Barrinhas do botão hambúrguer */
+.botao-menu .barra {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    transition: all 0.3s linear;
+}
+
+/* =================== MENU LATERAL =================== */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background-color: var(--cor-primaria);
+    color: white;
+    transition: right 0.3s ease-in-out;
+    z-index: 1020;
+    padding: 20px;
+}
+
+/* Quando o menu é aberto */
+.menu-lateral.aberto {
+    right: 0;
+}
+
+/* Lista de navegação no menu lateral */
+.menu-lateral .lista-navegacao {
+    flex-direction: column;
+}
+
+.menu-lateral .item-navegacao {
+    margin: 10px 0; 
+    width: 100%; 
+}
+
+/* Campo de busca dentro do menu lateral */
+.menu-lateral .form-busca {
+    flex-direction: column; 
+    padding-top: 10px;
+}
+
+/* Botão para fechar o menu lateral */
+.botao-fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+/* Fundo escuro que aparece atrás do menu lateral */
+.fundo-escuro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1010;
+    display: none;
+}
+
+/* =================== RESPONSIVIDADE =================== */
+@media (min-width: 992px) {
+    .botao-menu {
+        display: none; /* some o menu hambúrguer */
+    }
+    
+    .menu-desktop {
+        display: block; /* mostra o menu completo */
+    }
+
+    .menu-desktop .lista-navegacao {
+        justify-content: flex-end;
+    }
+
+    .menu-lateral, .fundo-escuro {
+        display: none !important;
+    }
+
+    .form-busca {
+        margin-left: 20px; 
+        align-items: center;
+    }
+
+    .form-busca .campo-formulario {
+        width: 150px;
+    }
+}
+
+/* =================== CONTEÚDO PRINCIPAL =================== */
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-top: 20px;
+}
+
+/* Lista de cards */
+#lista-pokemon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+/* Controles de paginação */
+.controles-paginacao {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-bottom: 40px;
+}
+
+/* =================== CARD =================== */
+.card {
+    position: relative;
+    width: 150px;
+    min-height: 180px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: var(--cor-clara);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    padding: 32px 10px 10px;
+}
+
+/* Efeito hover nos cards */
+.card:hover { 
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Botão de favorito dentro do card */
+.favorite-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 10;
+}
+
+/* =================== MODAL =================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+/* Quando o modal está aberto */
+.modal.aberto {
+    display: flex;
+}
+
+/* Container do conteúdo do modal */
+.modal-dialogo {
+    max-width: 400px;
+    width: 90%;
+    margin: 20px;
+}
+
+/* Conteúdo interno do modal */
+.modal-conteudo {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+    text-align: center;
+}
+
+/* Botão de fechar modal */
+.botao-fechar-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--cor-escura);
+}
+
+/* Imagem centralizada no modal */
+.modal-img { 
+    display: block; 
+    margin: 0 auto 15px; 
+}
+
+/* Tipos de Pokémon dentro do modal */
+#tiposModal {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+/* Estilo dos ícones de tipo */
+#tiposModal .type-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.25);
+}
+
+/* =================== CORES DOS TIPOS DE POKÉMON =================== */
+.type-bug { background-color: #92BC2C; }
+.type-dark { background-color: #595761; }
+.type-dragon { background-color: #0C69C8; }
+.type-electric { background-color: #F2D94E; }
+.type-fairy { background-color: #EE90E6; }
+.type-fighting { background-color: #D3425F; }
+.type-fire { background-color: #FBA54C; }
+.type-ghost { background-color: #5F6DBC; }
+.type-grass { background-color: #5FBD58; }
+.type-ground { background-color: #DA7C4D; }
+.type-ice { background-color: #75D0C1; }
+.type-normal { background-color: #A0A29F; }
+.type-poison { background-color: #B763CF; }
+.type-psychic { background-color: #FA8581; }
+.type-rock { background-color: #C9BB8A; }
+.type-steel { background-color: #5695A3; }
+.type-water { background-color: #539DDF; }
+.type-flying { background-color: #A1BBEC; }
+
+/* =================== RODAPÉ =================== */
+footer {
+    margin-top: 9vh;
+    background: linear-gradient(#5c5757, #5a5454);
+    color: #fff;
+    text-align: center;
+    padding: 25px 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    border-top: 3px solid #fff;
+}
+
+/* Parágrafos dentro do rodapé */
+footer p {
+    margin: 5px 0;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Texto principal do rodapé */
+#pfooter {
+    font-weight: bold;
+    font-size: 15px;
+}

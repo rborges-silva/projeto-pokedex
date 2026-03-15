@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoritos - Pokédex</title>
+  <link rel="stylesheet" href="estilos/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header id="cabecalho-principal">
+    <nav class="barra-navegacao">
+      <div class="container">
+        <a class="marca-site" href="#">Pokédex</a>
+        <button class="botao-menu" id="botaoMenu">
+          <span class="barra"></span>
+          <span class="barra"></span>
+          <span class="barra"></span>
+        </button>
+
+        <div class="menu-desktop" id="menuDesktop">
+          <ul class="lista-navegacao">
+            <li class="item-navegacao">
+              <a class="link-navegacao ativo" href="index.html">Início</a>
+            </li>
+            <li class="item-navegacao">
+              <a class="link-navegacao" href="favoritos.html">Favoritos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-lateral" id="menuLateral">
+      <button class="botao-fechar" id="fecharMenu">&times;</button>
+      <div class="corpo-menu">
+        <ul class="lista-navegacao">
+          <li class="item-navegacao">
+            <a class="link-navegacao ativo" href="index.html">Início</a>
+          </li>
+          <li class="item-navegacao">
+            <a class="link-navegacao" href="favoritos.html">Favoritos</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fundo-escuro" id="fundoEscuro"></div>
+  </header>
+
+  <!-- Seção principal -->
+  <section class="secao-conteudo">
+    <div class="container">
+      <h1 class="titulo-secao">Meus Favoritos</h1>
+      <ul id="lista-pokemon"></ul>
+    </div>
+  </section>
+
+  <!-- Script -->
+  <script>
+    const lista = document.getElementById("lista-pokemon");
+
+    function obterFavoritos() {
+      return JSON.parse(localStorage.getItem("favoritos")) || [];
+    }
+
+    function salvarFavoritos(lista) {
+      localStorage.setItem("favoritos", JSON.stringify(lista));
+    }
+
+    function removerFavorito(id) {
+      let favoritos = obterFavoritos();
+      favoritos = favoritos.filter(p => p.id !== id);
+      salvarFavoritos(favoritos);
+      renderizarFavoritos();
+    }
+
+    function renderizarFavoritos() {
+      const favoritos = obterFavoritos();
+      lista.innerHTML = "";
+
+      if (favoritos.length === 0) {
+        lista.innerHTML = "<p>Você ainda não tem Pokémon favoritos 😢</p>";
+        return;
+      }
+
+      favoritos.forEach(fav => {
+        const li = document.createElement("li");
+        li.classList.add("card");
+
+        li.innerHTML = `
+          <div class="favorite-btn">
+            <i class="fa-solid fa-star" data-id="${fav.id}" style="font-size: 1.5rem; color: gold; cursor: pointer;"></i>
+          </div>
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${fav.id}.png" alt="${fav.nome}">
+          <p><strong>${fav.nome}</strong></p>
+          <p>ID: ${fav.id}</p>
+        `;
+
+        // Clique na estrela remove dos favoritos
+        li.querySelector(".fa-star").addEventListener("click", () => {
+          removerFavorito(fav.id);
+        });
+
+        lista.appendChild(li);
+      });
+    }
+
+    // Inicializa a lista
+    renderizarFavoritos();
+
+    // Menu lateral
+    const menuLateral = document.getElementById("menuLateral");
+    const fundoEscuro = document.getElementById("fundoEscuro");
+
+    function abrirMenu() {
+      menuLateral.classList.add('aberto');
+      fundoEscuro.style.display = 'block';
+    }
+
+    function fecharMenu() {
+      menuLateral.classList.remove('aberto');
+      fundoEscuro.style.display = 'none';
+    }
+
+    document.getElementById("botaoMenu").addEventListener('click', abrirMenu);
+    document.getElementById("fecharMenu").addEventListener('click', fecharMenu);
+    fundoEscuro.addEventListener('click', fecharMenu);
+  </script>
+</body>
+</html>
